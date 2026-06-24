@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2 Conduct Certificates - Horizontal A4</title>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    padding:20px;
+    background:#d6d6d6;
+    font-family:Arial,sans-serif;
+    display:flex;
+    gap:20px;
+}
+
+/* ================= FORM ================= */
+
+.form-box{
+    width:350px;
+    background:#fff;
+    border:2px solid #000;
+    padding:20px;
+    height:95vh;
+    overflow:auto;
+}
+
+.form-box h2{
+    text-align:center;
+    color:#000;
+}
+
+.form-box h3{
+    color:#000;
+}
+
+.school{
+    text-align:center;
+    color:#000;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:underline;
+}
+
+.title{
+    text-align:center;
+    color:#000;
+    font-size:20px;
+    font-weight:bold;
+    text-decoration:underline;
+    margin-top:8px;
+
+}
+.form-box input{
+    width:100%;
+    padding:10px;
+    margin-bottom:12px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.form-box button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    font-size:17px;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.print-btn{
+    background:#0066cc;
+}
+
+.jpeg-btn{
+    background:#1ca336;
+}
+
+.clear-btn{
+    background:#d62828;
+}
+
+/* ================= PAGE ================= */
+
+.page{
+    width:297mm;
+    min-height:210mm;
+    background:#fff;
+    border:4px solid #000;
+    padding:8mm;
+    box-sizing:border-box;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+}
+
+
+.certificate{
+    width:48%;
+    border:2px solid #000;
+    padding:8mm;
+    box-sizing:border-box;
+    position:relative;
+}
+
+
+.school{
+    text-align:center;
+    color:#000000;
+    font-size:18px;
+    font-weight:bold;
+    text-decoration:underline;
+    white-space:nowrap;
+    overflow:hidden;
+}
+.estd{
+    font-size:11px;
+    color:#000;
+    margin-top:2px;
+    font-weight:bold;
+}
+
+.u-dise{
+    margin-top:8px;
+    font-size:11px;
+    color:#000000;
+    font-weight:bold;
+    text-decoration:underline;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+
+.title{
+    text-align:center;
+    color:rgb(0, 0, 0);
+    font-size:24px;
+    font-weight:bold;
+    text-decoration:underline;
+    margin-top:8px;
+    font-style: italic;
+    font-family: "Times New Roman", serif;
+}
+
+
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:32px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+
+.content{
+    margin-top:65px;
+    font-size:14px;
+    line-height:1.6;
+    text-align:justify;
+}
+
+
+.middle{
+    margin-top:65px;
+    font-size:14px;
+    line-height:1.5;
+    text-align:justify;
+}
+
+
+.footer{
+    position:absolute;
+    bottom:30px;
+    right:30px;
+    text-align:center;
+    font-size:14px;
+    line-height:1.2;
+    font-family:"Bahnschrift SemiBold Condensed","Bahnschrift",sans-serif;
+    font-weight:600;
+    transform:scaleY(1.3);
+}
+
+.page{
+    position:relative;
+}
+
+.cut-line{
+    position:absolute;
+    top:8mm;
+    bottom:8mm;
+    left:50%;
+    transform:translateX(-50%);
+    border-left:2px dashed #000;
+}
+@media print{
+
+    @page{
+        size:A4 landscape;
+        margin:5mm;
+    }
+
+    body{
+        margin:0;
+        padding:0;
+        background:#fff;
+    }
+
+    .form-box{
+        display:none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ================= FORM ================= -->
+
+<div class="form-box">
+
+<h2>Certificate Details</h2>
+
+<!-- FIRST -->
+
+<h3>First Candidate</h3>
+
+<input type="text" id="student1" placeholder="Student Name">
+<input type="text" id="mother1" placeholder="Mother Name">
+<input type="text" id="father1" placeholder="Father Name">
+<input type="text" id="roll1" placeholder="Roll Number">
+<input type="text" id="grade1" placeholder="Grade">
+<input type="text" id="year1" placeholder="Year">
+<input type="text" id="date1" placeholder="DD-MM-YYYY">
+<input type="text" id="cert1" placeholder="Certificate Number">
+
+<!-- SECOND -->
+
+<h3>Second Candidate</h3>
+
+<input type="text" id="student2" placeholder="Student Name">
+<input type="text" id="mother2" placeholder="Mother Name">
+<input type="text" id="father2" placeholder="Father Name">
+<input type="text" id="roll2" placeholder="Roll Number">
+<input type="text" id="grade2" placeholder="Grade">
+<input type="text" id="year2" placeholder="Year">
+<input type="text" id="date2" placeholder="DD-MM-YYYY">
+<input type="text" id="cert2" placeholder="Certificate Number">
+
+<button class="print-btn" onclick="window.print()">
+Print Certificates
+</button>
+
+<button class="jpeg-btn" onclick="downloadImage()">
+Download JPEG
+</button>
+
+<button class="clear-btn" onclick="clearAll()">
+Clear All Details
+</button>
+
+</div>
+
+<!-- ================= PAGE ================= -->
+
+<div class="page" id="certificatePage">
+
+<!-- ================= FIRST CERTIFICATE ================= -->
+
+<div class="certificate">
+
+<div class="school">
+
+LAHUNIPARA GOVT. HIGH SCHOOL, LAHUNIPARA
+
+<div class="estd">
+ESTD: 1964
+<br>
+<span style="
+    color:rgb(0, 0, 0);
+    font-size:11px;
+    font-weight:bold;
+    display:block;
+    width:fit-content;
+    margin:8px auto 0;
+    border-bottom:2px solid rgb(0, 0, 0);
+    padding-bottom:2px;
+">
+    U-DISE: 21051014401
+</span>
+</div>
+
+</div>
+
+<div class="title">
+CONDUCT CERTIFICATE
+</div>
+
+<div class="top-row">
+
+<div>
+Cert.No:
+<span id="cno1">________</span>
+</div>
+
+<div>
+Date:
+<span id="ddate1">________</span>
+</div>
+
+</div>
+
+<div class="content">
+
+This is to certify that Sri / Kumari
+<b id="sname1">________________</b>
+
+Son / Daughter of (Mother’s Name) Mrs.
+<b id="mname1">________________</b>
+
+and (Father’s Name) Sri
+<b id="fname1">________________</b>
+
+studied in this school and has successfully passed the
+Class 10<sup>th</sup> Annual HSC Examination.
+
+Roll Number:
+<b id="rno1">________</b>
+
+Secured
+<b id="ggrade1">________</b>
+
+Grade in the year
+<b id="yyear1">________</b>.
+
+</div>
+
+<div class="middle">
+
+He / She bears good moral character and discipline.
+During the period of study, his / her conduct was found satisfactory.
+
+</div>
+
+<div class="footer">
+
+Headmaster<br>
+Govt High School Lahunipara,<br>
+Sundargarh
+
+</div>
+
+</div>
+<div class="cut-line"></div>
+
+<!-- ================= SECOND CERTIFICATE ================= -->
+
+<div class="certificate">
+
+<div class="school">
+LAHUNIPARA GOVT. HIGH SCHOOL, LAHUNIPARA
+
+
+<div class="estd">
+ESTD: 1964
+<br>
+<span style="
+    color:rgb(0, 0, 0);
+    font-size:11px;
+    font-weight:bold;
+    display:block;
+    width:fit-content;
+    margin:8px auto 0;
+    border-bottom:2px solid rgb(0, 0, 0);
+    padding-bottom:2px;
+">
+    U-DISE: 21051014401
+</span>
+</div>
+
+</div>
+
+<div class="title">
+CONDUCT CERTIFICATE
+</div>
+
+<div class="top-row">
+
+<div>
+Cert.No:
+<span id="cno2">________</span>
+</div>
+
+<div>
+Date:
+<span id="ddate2">________</span>
+</div>
+
+</div>
+
+<div class="content">
+
+This is to certify that Sri / Kumari
+<b id="sname2">________________</b>
+
+Son / Daughter of (Mother’s Name) Mrs.
+<b id="mname2">________________</b>
+
+and (Father’s Name) Sri
+<b id="fname2">________________</b>
+
+studied in this school and has successfully passed the
+Class 10<sup>th</sup> Annual HSC Examination.
+
+Roll Number:
+<b id="rno2">________</b>
+
+Secured
+<b id="ggrade2">________</b>
+
+Grade in the year
+<b id="yyear2">________</b>.
+
+</div>
+
+<div class="middle">
+
+He / She bears good moral character and discipline.
+During the period of study, his / her conduct was found satisfactory.
+
+</div>
+
+<div class="footer">
+
+Headmaster<br>
+Govt High School Lahunipara,<br>
+Sundargarh
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+function bind(inputId, outputId){
+
+document.getElementById(inputId).oninput=function(){
+
+document.getElementById(outputId).innerText=this.value;
+
+}
+
+}
+
+/* FIRST */
+
+bind("student1","sname1");
+bind("mother1","mname1");
+bind("father1","fname1");
+bind("roll1","rno1");
+bind("grade1","ggrade1");
+bind("year1","yyear1");
+bind("date1","ddate1");
+bind("cert1","cno1");
+
+/* SECOND */
+
+bind("student2","sname2");
+bind("mother2","mname2");
+bind("father2","fname2");
+bind("roll2","rno2");
+bind("grade2","ggrade2");
+bind("year2","yyear2");
+bind("date2","ddate2");
+bind("cert2","cno2");
+
+/* ================= DOWNLOAD JPEG ================= */
+
+function downloadImage(){
+
+html2canvas(document.querySelector("#certificatePage")).then(canvas=>{
+
+let link=document.createElement("a");
+
+link.download="two-certificates.jpeg";
+
+link.href=canvas.toDataURL("image/jpeg");
+
+link.click();
+
+});
+
+}
+
+
+/* ================= CLEAR ================= */
+
+function clearAll(){
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
